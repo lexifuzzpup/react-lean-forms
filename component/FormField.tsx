@@ -6,10 +6,11 @@ export interface FormFieldOptions {
     displayName: string;
     field: FormFieldHook;
     autoComplete?: HTMLInputAutoCompleteAttribute;
+    placeholder?: string;
     required?: boolean;
 }
 
-export function FormField({ type, displayName, field, autoComplete, required }: FormFieldOptions) {
+export function FormField({ type, displayName, field, autoComplete, placeholder, required }: FormFieldOptions) {
     const inputId = "formfield-" + crypto.randomUUID();
     const title = displayName + (required ? " (required)" : "");
 
@@ -18,6 +19,7 @@ export function FormField({ type, displayName, field, autoComplete, required }: 
     if(type === "textarea") {
         inputElement = <textarea id={inputId}
             value={field.value}
+            placeholder={placeholder}
             autoComplete={autoComplete}
             required={required}
             onChange={(event) => field.setValue(event.target.value)}
@@ -27,6 +29,7 @@ export function FormField({ type, displayName, field, autoComplete, required }: 
         inputElement = <input id={inputId}
             type={type}
             value={field.value}
+            placeholder={placeholder}
             autoComplete={autoComplete}
             required={required}
             onChange={(event) => field.setValue(event.target.value)}
