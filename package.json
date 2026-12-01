@@ -1,6 +1,6 @@
 {
   "name": "react-lean-forms",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "module": "index.tsx",
   "type": "module",
   "scripts": {
